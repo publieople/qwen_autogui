@@ -1,0 +1,54 @@
+# AI 配置
+llm:
+  # API 基础 URL (如：https://api.openai.com/v1 或 http://localhost:11434/v1)
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  # API Key
+  api_key: "sk-d592d5395a944a78ba747575e6d72f63"
+  # 模型名称 (如：gpt-4o, gpt-4-vision-preview, qwen-vl-max 等)
+  model: "qwen3.5-plus"
+  # 最大 token 数
+  max_tokens: 4096
+  # 温度参数 (0-1)
+  temperature: 0.7
+
+# 屏幕配置
+screen:
+  # 截图质量 (1-100)
+  quality: 90
+  # 截图压缩格式 (jpeg/png)
+  format: "jpeg"
+  # 发送给 AI 的截图尺寸 (用于 token 优化)
+  send_width: 1024
+  send_height: 1024
+
+# Agent 配置
+agent:
+  # 最大循环次数
+  max_iterations: 50
+  # 每次操作后等待时间 (秒)
+  wait_after_action: 1.0
+  # 是否显示详细日志
+  verbose: true
+  # 系统提示语
+  system_prompt: |
+    你是一个电脑操作助手，可以帮用户完成各种电脑任务。
+    你需要：
+    1. 分析当前屏幕截图
+    2. 思考下一步该做什么
+    3. 返回操作指令
+
+    可用操作类型：
+    - click: 点击坐标 {x, y}
+    - double_click: 双击坐标 {x, y}
+    - right_click: 右键点击坐标 {x, y}
+    - type: 输入文本 {text}
+    - press: 按下键盘按键 {key}
+    - scroll: 滚动鼠标 {direction: "up"|"down", amount: 数量}
+    - wait: 等待 {seconds: 秒数}
+    - done: 任务完成 {result: 结果描述}
+
+    注意：
+    - 所有坐标都是归一化的 (0-1 之间)
+    - x 表示水平方向 (0=最左，1=最右)
+    - y 表示垂直方向 (0=最上，1=最下)
+    - 每次只返回一个操作
